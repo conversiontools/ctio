@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T18:10:12.640Z",
+  "generatedAt": "2026-11-21T02:28:26.990Z",
   "source": "Conversion Tools converter registry",
   "count": 225,
   "converters": [
@@ -1600,7 +1600,8 @@
       "description": "Convert CSV to Excel online for free. Upload a CSV file or paste the text, pick the delimiter, and download an XLSX or XLS spreadsheet. No software to install.",
       "options": [
         "delimiter",
-        "excel_format"
+        "excel_format",
+        "number_format"
       ],
       "ai": false,
       "custom": false,
@@ -1632,6 +1633,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         }
       ],
@@ -3237,7 +3248,8 @@
       "title": "HTML Table to Excel",
       "description": "Extract HTML Table to Excel (XLSX, XLS). Quick and easy. Confidential. API and Zapier automation available. Try it Now",
       "options": [
-        "excel_format"
+        "excel_format",
+        "number_format"
       ],
       "ai": false,
       "custom": false,
@@ -3258,6 +3270,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         }
       ],
@@ -4106,6 +4128,7 @@
       "description": "Convert a file containing multiple JSON objects, one per line, into a spreadsheet. Built for line-delimited object dumps from databases, logs and streaming APIs. Save XLSX or XLS. API available.",
       "options": [
         "excel_format",
+        "number_format",
         "output_layout"
       ],
       "ai": false,
@@ -4129,6 +4152,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         },
         {
@@ -4228,6 +4261,7 @@
       "description": "Convert JSON to Excel with our free online tool. Upload your JSON file and download an XLSX spreadsheet with every field in its own column. No sign-up.",
       "options": [
         "excel_format",
+        "number_format",
         "copy_parent_values",
         "output_layout"
       ],
@@ -4251,6 +4285,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         },
         {
@@ -4476,6 +4520,7 @@
       "description": "JSONL to Excel Converter. Convert JSON Lines to Excel Online. Export NDJSON to spreadsheet format. API available.",
       "options": [
         "excel_format",
+        "number_format",
         "output_layout"
       ],
       "ai": false,
@@ -4498,6 +4543,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         },
         {
@@ -5562,7 +5617,8 @@
       "title": "Parquet to Excel",
       "description": "Convert Parquet to Excel online for free. Open a Parquet file in Excel or Google Sheets with no coding and no data tools to set up. Nothing to install.",
       "options": [
-        "excel_format"
+        "excel_format",
+        "number_format"
       ],
       "ai": false,
       "custom": false,
@@ -5584,6 +5640,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         }
       ],
@@ -8692,6 +8758,7 @@
       "description": "Use Our Tool to Convert XML Files to Excel. Easy and Fast Data Transform. API Available. All Files are Encrypted. Convert Large XML Files",
       "options": [
         "excel_format",
+        "number_format",
         "ignore_errors",
         "copy_parent_values",
         "output_layout"
@@ -8716,6 +8783,16 @@
           "values": [
             "xlsx",
             "xls"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         },
         {
