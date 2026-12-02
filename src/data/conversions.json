@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T20:26:03.556Z",
+  "generatedAt": "2026-12-02T01:29:55.907Z",
   "source": "Conversion Tools converter registry",
   "count": 225,
   "converters": [
@@ -8768,7 +8768,8 @@
             "table",
             "key_value",
             "element_rows",
-            "path_levels"
+            "path_levels",
+            "transpose"
           ]
         }
       ]
@@ -8839,7 +8840,8 @@
             "table",
             "key_value",
             "element_rows",
-            "path_levels"
+            "path_levels",
+            "transpose"
           ]
         }
       ],
