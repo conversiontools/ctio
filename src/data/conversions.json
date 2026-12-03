@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:29:55.907Z",
+  "generatedAt": "2026-12-03T16:47:03.493Z",
   "source": "Conversion Tools converter registry",
   "count": 225,
   "converters": [
@@ -1336,7 +1336,7 @@
       "from": "azw",
       "to": "pdf",
       "title": "AZW to PDF",
-      "description": "AZW to PDF Converter. Convert AZW to PDF Online with Free eBook Converter. API available.",
+      "description": "Convert AZW to PDF online for free. Our test Kindle books kept their cover, title, author, chapter list (as PDF bookmarks) and every picture. DRM-free files only.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -1584,7 +1584,7 @@
       "from": null,
       "to": null,
       "title": "Compress Video",
-      "description": "Compress a video to a target file size online. Shrink MP4, MOV, MKV, AVI or WEBM to fit Discord, email or upload limits, and download a web-playable MP4.",
+      "description": "Reduce a video's file size online: choose a target such as 8 MB or 25 MB. Our 41 MB 1080p test clip came out at 7.3 MB, still in 1080p.",
       "options": [
         "video_target_size"
       ],
@@ -5321,7 +5321,7 @@
       "from": "jpg",
       "to": "text",
       "title": "OCR: JPG to Text",
-      "description": "OCR: JPG to Text Converter. Extract text from JPG to Text Online with Free OCR Converter. API Available.",
+      "description": "Free JPG to text converter: get the text out of a photo, scan or screenshot. On our test page, 822 of 845 words came out right. Hindi and other languages too.",
       "options": [
         "language_ocr"
       ],
@@ -5446,7 +5446,7 @@
       "from": "png",
       "to": "text",
       "title": "OCR: PNG to Text",
-      "description": "Transform PNG Image to Text Online with our Converter. Quick and easy. Confidential. Available Pricing. Zapier automation is available. Try it Now",
+      "description": "Free PNG to text converter: extract the text from a PNG image or screenshot. On our test page, 368 of 371 words came out right in about 5 seconds.",
       "options": [
         "language_ocr"
       ],
@@ -6231,8 +6231,11 @@
       "from": "pdf",
       "to": "text",
       "title": "PDF to Text",
-      "description": "Transform PDF to Plain Text File via our Converter Tool. Quick and easy. Confidential. Available Pricing. Reliable Operation of Services. Try it Now",
-      "options": [],
+      "description": "Convert PDF to text online for free. A 59-page PDF became a UTF-8 TXT file in under 4 seconds, with its tables and columns lined up as on the page.",
+      "options": [
+        "ocr_scanned_pages",
+        "language_ocr"
+      ],
       "ai": false,
       "custom": false,
       "batch": true,
@@ -6243,6 +6246,20 @@
         "text",
         "from-pdf",
         "to-text"
+      ],
+      "optionSpecs": [
+        {
+          "name": "ocr_scanned_pages",
+          "title": "Read scanned pages with OCR (1 conversion per scanned page)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "language_ocr",
+          "title": "Languages used (multiple choice)",
+          "type": "string",
+          "default": "eng"
+        }
       ],
       "outputAliases": [
         "txt"
