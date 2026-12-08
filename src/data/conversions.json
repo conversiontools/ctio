@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:47:03.493Z",
+  "generatedAt": "2026-12-08T22:04:34.594Z",
   "source": "Conversion Tools converter registry",
   "count": 225,
   "converters": [
@@ -801,7 +801,7 @@
       "from": "ai",
       "to": "pdf",
       "title": "AI to PDF",
-      "description": "AI to PDF Converter. Convert Adobe Illustrator (.ai) files to PDF Online with Free Converter. API available.",
+      "description": "Convert Adobe Illustrator (.ai) files to PDF online, free. The PDF keeps the fonts, colors and vector shapes exactly as Illustrator saved them. No Illustrator needed.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -2114,8 +2114,8 @@
       "url": "epub-to-pdf",
       "from": "epub",
       "to": "pdf",
-      "title": "ePUB to PDF",
-      "description": "ePUB to PDF Converter. Convert ePUB to PDF Online with Free eBook Converter. API available.",
+      "title": "EPUB to PDF",
+      "description": "Convert EPUB to PDF online for free. Our test books kept their cover, chapters as PDF bookmarks, every picture, and Arabic or Japanese text. DRM-free files only.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -2435,9 +2435,10 @@
       "from": "excel",
       "to": "pdf",
       "title": "Excel to PDF",
-      "description": "Change Excel Table to PDF with our Conversion Tools. Quick file transformation from XLS to PDF. 100% Confidential. API available. Customer support",
+      "description": "Convert Excel to PDF online for free. XLSX and XLS workbooks become one PDF with every visible sheet and its charts. Fit wide sheets on one page width.",
       "options": [
-        "orientation"
+        "orientation",
+        "fit_to_page"
       ],
       "ai": false,
       "custom": false,
@@ -2457,8 +2458,20 @@
           "type": "enum",
           "default": "Portrait",
           "values": [
+            "Original",
             "Portrait",
             "Landscape"
+          ]
+        },
+        {
+          "name": "fit_to_page",
+          "title": "Fit to page",
+          "type": "enum",
+          "default": "Original",
+          "values": [
+            "Original",
+            "Width",
+            "Page"
           ]
         }
       ],
@@ -5884,7 +5897,7 @@
       "from": "pdf",
       "to": "epub",
       "title": "PDF to ePUB",
-      "description": "PDF to ePUB Converter. Convert PDF to ePUB Online with Free eBook Converter. API available.",
+      "description": "Convert PDF to EPUB online for free. The text reflows to fit any e-reader or phone, the PDF bookmarks become the chapter list, and the book gets a cover with its title.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -6575,10 +6588,8 @@
       "from": "png",
       "to": "svg",
       "title": "PNG to SVG",
-      "description": "PNG to SVG Converter. Convert PNG to SVG Online with Free Image Converter. API available.",
-      "options": [
-        "image_resolution"
-      ],
+      "description": "Convert PNG to SVG online for free. Logos, icons and drawings are traced into real vector shapes that stay sharp at any size, and transparent areas stay transparent.",
+      "options": [],
       "ai": false,
       "custom": false,
       "batch": true,
@@ -6590,20 +6601,6 @@
         "svg",
         "from-png",
         "to-svg"
-      ],
-      "optionSpecs": [
-        {
-          "name": "image_resolution",
-          "title": "Image Resolution",
-          "type": "enum",
-          "default": "150",
-          "values": [
-            "72",
-            "150",
-            "300",
-            "600"
-          ]
-        }
       ]
     },
     {
@@ -8544,7 +8541,7 @@
       "from": "word",
       "to": "html",
       "title": "Word to HTML",
-      "description": "Word to HTML Converter. Convert DOC to HTML Online. Import DOCX, download HTML. API available.",
+      "description": "Convert Word to HTML online for free. DOCX, DOC, RTF and ODT become one clean HTML page with real headings, lists, tables and links, and the pictures inside the file.",
       "options": [],
       "ai": false,
       "custom": false,
