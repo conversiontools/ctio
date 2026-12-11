@@ -148,6 +148,30 @@ async function studioSetup(flags: StudioFlags): Promise<StudioContext> {
   return { client, baseUrl, token: auth.token };
 }
 
+// The error for a failed converter-endpoint call. A 409 is either a busy
+// converter or a run that Private mode stopped (code PRIVATE_MODE_AI_STEP: the
+// converter has an AI step the user has not allowed yet), and the two need
+// different hints.
+function studioHttpError(status: number, detail: string, code: string | undefined): CtioError {
+  if (status === 401) {
+    return new CtioError("Authentication failed.", ExitCode.AuthError, "Run `ctio auth login` to refresh your token.");
+  }
+  if (status === 404) {
+    return new CtioError(detail || "Converter not found.", ExitCode.NotFound, "Check the converter_id (see `ctio studio list`).");
+  }
+  if (status === 409 && code === "PRIVATE_MODE_AI_STEP") {
+    return new CtioError(
+      detail || "Private mode stopped this run.",
+      ExitCode.ApiError,
+      "Open the converter in AI Studio and click \"Allow for this converter\", or turn off Private mode at https://conversiontools.io/profile.",
+    );
+  }
+  if (status === 409) {
+    return new CtioError(detail || "The converter is busy.", ExitCode.ApiError, "It is building or running — wait a moment and retry.");
+  }
+  return new CtioError(detail || `Request failed (HTTP ${status}).`, ExitCode.ApiError);
+}
+
 // Raw HTTP for the converter endpoints — the SDK covers files + tasks, not the
 // AI Studio converter lifecycle. UA `ctio/<v>` tags these runs as platform=cli.
 async function converterFetch<T>(
@@ -175,22 +199,15 @@ async function converterFetch<T>(
 
   if (!res.ok) {
     let detail = "";
+    let code: string | undefined;
     try {
-      const j = (await res.json()) as { error?: string; message?: string };
+      const j = (await res.json()) as { error?: string; message?: string; code?: string };
       detail = j.error || j.message || "";
+      code = j.code;
     } catch {
       // non-JSON error body
     }
-    if (res.status === 401) {
-      throw new CtioError("Authentication failed.", ExitCode.AuthError, "Run `ctio auth login` to refresh your token.");
-    }
-    if (res.status === 404) {
-      throw new CtioError(detail || "Converter not found.", ExitCode.NotFound, "Check the converter_id (see `ctio studio list`).");
-    }
-    if (res.status === 409) {
-      throw new CtioError(detail || "The converter is busy.", ExitCode.ApiError, "It is building or running — wait a moment and retry.");
-    }
-    throw new CtioError(detail || `Request failed (HTTP ${res.status}).`, ExitCode.ApiError);
+    throw studioHttpError(res.status, detail, code);
   }
   return (await res.json()) as T;
 }
@@ -415,5 +432,6 @@ function emitStatus(payload: unknown, format: OutputFormat, fileOnStdout: boolea
 
 export const __testables = {
   planStudio,
+  studioHttpError,
   unswapStdio,
 };

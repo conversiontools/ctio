@@ -89,3 +89,30 @@ describe("unswapStdio", () => {
     expect(unswapStdio(undefined)).toBeUndefined();
   });
 });
+
+describe("studioHttpError", () => {
+  const { studioHttpError } = __testables;
+
+  test("Private mode stop: the API's message, and a hint that says how to allow it", () => {
+    const err = studioHttpError(409, "This converter has a step that needs AI to read your file, and Private mode is on.", "PRIVATE_MODE_AI_STEP");
+    expect(err.message).toMatch(/Private mode is on/);
+    expect(err.hint).toMatch(/Allow for this converter/);
+    expect(err.hint).toMatch(/conversiontools\.io\/profile/);
+    expect(err.hint).not.toMatch(/wait a moment/);
+  });
+
+  test("a busy converter keeps the wait-and-retry hint", () => {
+    const err = studioHttpError(409, "Converter is currently processing.", "CONVERTER_BUSY");
+    expect(err.hint).toMatch(/wait a moment and retry/);
+  });
+
+  test("401 asks to log in again, 404 points at studio list", () => {
+    expect(studioHttpError(401, "", undefined).hint).toMatch(/ctio auth login/);
+    expect(studioHttpError(404, "", undefined).message).toBe("Converter not found.");
+  });
+
+  test("anything else carries the API's message, or the status", () => {
+    expect(studioHttpError(400, "No uploaded file available", undefined).message).toBe("No uploaded file available");
+    expect(studioHttpError(500, "", undefined).message).toBe("Request failed (HTTP 500).");
+  });
+});
