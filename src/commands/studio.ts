@@ -98,7 +98,7 @@ export function registerStudio(cli: CAC): void {
   cli
     .command(
       "studio <action> [a] [b] [c]",
-      "Reuse an AI Studio custom converter: run | download | list",
+      "Reuse an AI Studio custom converter: run | download | list. AI Studio's AI may read a small sample of your file; Private mode (conversiontools.io/profile) keeps it to the structure only",
     )
     .option("--wait", "studio run: block until the run finishes (implied when an [output] is given)")
     .option("--poll-interval <ms>", "Status poll interval in ms (default 500)")
