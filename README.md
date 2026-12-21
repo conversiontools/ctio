@@ -110,7 +110,7 @@ ctio convert -t ai_text_to_mp3 script.txt narration.mp3 --option voice_tts=en_pa
 ctio convert -t ai_pdf_to_mp3 handbook.pdf handbook.wav --option voice_tts=gb_jane_neutral
 ```
 
-- **Voices.** `ctio voice --format pretty` (or `ctio voices`) lists the 66 built-in voices in 21 languages
+- **Voices.** `ctio voice --format pretty` (or `ctio voices`) lists the 73 built-in voices in 22 languages
   (`voice_478` Sheila, `en_paul_neutral`, `gb_jane_neutral`, `fr_marie_neutral`, `voice_3133`
   Haruto, ...) and the voices you cloned (see [Clone your voice](#clone-your-voice)). A cloned
   voice works from the account that cloned it. An unknown voice is an error, never a silent
