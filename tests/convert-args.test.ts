@@ -15,6 +15,7 @@ const {
   unknownOptionKeys,
   parseFileFlags,
   checkFileInputs,
+  checkInputs,
 } = __testables;
 
 describe("resolveType", () => {
@@ -300,10 +301,28 @@ describe("extra input files (--file)", () => {
     expect(() => parseFileFlags("-")).toThrow(/--file/);
   });
 
-  test("the validator without --file fails BEFORE uploading, naming the XSD schema", () => {
-    expect(() => checkFileInputs("convert.validate_xml_xsd", [])).toThrow(
-      "Missing the XSD schema. convert.validate_xml_xsd needs 2 files: the XML file (input) and the XSD schema (--file).",
+  test("the validator runs without a schema: it checks the syntax then", () => {
+    expect(() => checkFileInputs("convert.validate_xml_xsd", [])).not.toThrow();
+  });
+
+  test("a forgotten file that is not optional fails BEFORE uploading, and is named", () => {
+    const inputs = [
+      { key: "file_id", description: "XML file" },
+      { key: "file_id1", description: "XSD schema" },
+    ];
+    expect(() => checkInputs("convert.some_type", inputs, [])).toThrow(
+      "Missing the XSD schema. convert.some_type takes 2 files: the XML file (input) and the XSD schema (--file).",
     );
+    expect(() => checkInputs("convert.some_type", inputs, ["schema.xsd"])).not.toThrow();
+  });
+
+  test("an optional file before a required one does not hide the required one", () => {
+    const inputs = [
+      { key: "file_id", description: "XML file" },
+      { key: "file_id1", description: "XSD schema", optional: true },
+      { key: "file_id2", description: "style sheet" },
+    ];
+    expect(() => checkInputs("convert.some_type", inputs, [])).toThrow(/Missing the style sheet/);
   });
 
   test("the validator with its schema passes", () => {
@@ -311,7 +330,9 @@ describe("extra input files (--file)", () => {
   });
 
   test("too many --file values for the validator is a usage error", () => {
-    expect(() => checkFileInputs("convert.validate_xml_xsd", ["a.xsd", "b.xsd"])).toThrow(/Too many --file/);
+    expect(() => checkFileInputs("convert.validate_xml_xsd", ["a.xsd", "b.xsd"])).toThrow(
+      "Too many --file values. convert.validate_xml_xsd takes 2 files: the XML file (input) and the XSD schema (--file, optional).",
+    );
   });
 
   test("single-file converters need no --file", () => {

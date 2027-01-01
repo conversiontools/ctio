@@ -289,12 +289,12 @@ function parseFileFlags(raw: string[] | string | undefined): string[] {
 }
 
 const describeInput = (input: FileInputSpec, index: number): string =>
-  `the ${input.description} (${index === 0 ? "input" : "--file"})`;
+  `the ${input.description} (${index === 0 ? "input" : "--file"}${input.optional ? ", optional" : ""})`;
 
 /**
- * A converter that takes more than one file (the XML/XSD validator: the XML
- * plus its schema) needs every one of them. Checked against the bundled catalog
- * BEFORE anything is uploaded, so a forgotten schema is named right away
+ * A converter that takes more than one file (the XML/XSD validator: the XML and
+ * its schema) needs every one that is not optional. Checked against the bundled
+ * catalog BEFORE anything is uploaded, so a forgotten file is named right away
  * instead of failing on the server. A converter the snapshot doesn't know, or
  * lists as single-file, is left to the API (the snapshot can lag).
  */
@@ -306,14 +306,18 @@ function checkFileInputs(type: string, extraFiles: string[]): void {
     }
     return;
   }
+  checkInputs(type, inputs, extraFiles);
+}
+
+function checkInputs(type: string, inputs: FileInputSpec[], extraFiles: string[]): void {
   const extraInputs = inputs.slice(1);
-  const needs = `${type} needs ${inputs.length} files: ${inputs.map(describeInput).join(" and ")}.`;
-  const missing = extraInputs[extraFiles.length];
+  const takes = `${type} takes ${inputs.length} files: ${inputs.map(describeInput).join(" and ")}.`;
+  const missing = extraInputs.slice(extraFiles.length).find((input) => !input.optional);
   if (missing) {
-    throw new UsageError(`Missing the ${missing.description}. ${needs}`, `Add it with --file <path>.`);
+    throw new UsageError(`Missing the ${missing.description}. ${takes}`, `Add it with --file <path>.`);
   }
   if (extraFiles.length > extraInputs.length) {
-    throw new UsageError(`Too many --file values. ${needs}`);
+    throw new UsageError(`Too many --file values. ${takes}`);
   }
 }
 
@@ -432,6 +436,7 @@ export const __testables = {
   unknownOptionKeys,
   parseFileFlags,
   checkFileInputs,
+  checkInputs,
 };
 
 function emitStatus(payload: unknown, format: OutputFormat, fileOnStdout: boolean): void {

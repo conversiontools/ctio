@@ -17,13 +17,15 @@ export interface OptionSpec {
 }
 
 /**
- * One file a multi-file converter needs, in order: the first is the positional
+ * One file a multi-file converter takes, in order: the first is the positional
  * input, the rest are passed with `--file` (e.g. the XML/XSD validator's
- * `file_id1` "XSD schema").
+ * `file_id1` "XSD schema", which is optional).
  */
 export interface FileInputSpec {
   key: string;
   description: string;
+  /** The converter also runs without this file. */
+  optional?: boolean;
 }
 
 export interface ConverterEntry {

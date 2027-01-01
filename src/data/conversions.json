@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:17:27.127Z",
+  "generatedAt": "2027-01-01T04:29:49.527Z",
   "source": "Conversion Tools converter registry",
   "count": 225,
   "converters": [
@@ -345,17 +345,18 @@
       "from": "pdf",
       "to": "csv",
       "title": "AI: PDF to CSV",
-      "description": "Convert PDF to CSV online with AI: the tables and fields of any PDF, scans included, become CSV rows in the layout you choose. Free account: 20 pages a month.",
+      "description": "Convert PDF to CSV with AI. Tables from digital and scanned PDFs become clean rows, with the delimiter you choose. Free account: 20 pages a month.",
       "options": [
         "images",
         "delimiter",
         "quote",
         "copy_parent_values",
-        "output_layout"
+        "output_layout",
+        "password"
       ],
       "ai": true,
       "custom": false,
-      "batch": false,
+      "batch": true,
       "comingSoon": false,
       "registrationRequired": true,
       "groups": [
@@ -407,6 +408,12 @@
             "path_levels",
             "transpose"
           ]
+        },
+        {
+          "name": "password",
+          "title": "Password (optional)",
+          "type": "string",
+          "default": ""
         }
       ]
     },
@@ -416,16 +423,17 @@
       "from": "pdf",
       "to": "excel",
       "title": "AI: PDF to Excel",
-      "description": "Convert PDF to Excel online with AI: the tables and fields of any PDF, scans included, land in spreadsheet rows and columns. Free account: 20 pages a month.",
+      "description": "Convert PDF to Excel with AI. Tables that run over many pages become one clean list, and scanned PDFs work too. Free account: 20 pages a month.",
       "options": [
         "images",
         "copy_parent_values",
         "output_layout",
+        "number_format",
         "password"
       ],
       "ai": true,
       "custom": false,
-      "batch": false,
+      "batch": true,
       "comingSoon": false,
       "registrationRequired": true,
       "groups": [
@@ -459,6 +467,17 @@
             "element_rows",
             "path_levels",
             "transpose"
+          ]
+        },
+        {
+          "name": "number_format",
+          "title": "Numbers and amounts (XLSX output only)",
+          "type": "enum",
+          "default": "text",
+          "values": [
+            "text",
+            "point",
+            "comma"
           ]
         },
         {
@@ -1284,7 +1303,7 @@
       "from": "avif",
       "to": "png",
       "title": "AVIF to PNG",
-      "description": "Convert AVIF to PNG online for free. Turn AVIF images saved from websites into PNG files that every app and image editor opens, with no further loss.",
+      "description": "Convert AVIF to PNG online for free. Open images saved from websites in any app or editor: the PNG looks the same as the AVIF and keeps its transparency.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -1305,7 +1324,7 @@
       "from": "avif",
       "to": "webp",
       "title": "AVIF to WebP",
-      "description": "Convert AVIF to WebP online for free. WebP is an image format made for the web that every current browser shows and many apps and upload forms accept.",
+      "description": "Convert AVIF to WebP online for free. The WebP looks the same as the AVIF, keeps its transparency and works in more apps, editors and website builders.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -1383,7 +1402,7 @@
       "from": "azw3",
       "to": "pdf",
       "title": "AZW3 to PDF",
-      "description": "Convert AZW3 to PDF online for free. Turn DRM-free Kindle AZW3 e-books into PDF files you can print or read on any computer, tablet or phone.",
+      "description": "Convert AZW3 to PDF online for free. Chapters, pictures, tables and links stay, and the PDF gets bookmarks. For Kindle books without copy protection.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -1493,7 +1512,7 @@
       "from": "bson",
       "to": "excel",
       "title": "BSON to Excel",
-      "description": "Convert BSON to Excel online: upload a MongoDB dump (.bson file) and download its data as an XLSX or XLS spreadsheet. Free, nothing to install, API available.",
+      "description": "Open a BSON file online: upload a MongoDB dump (.bson or .bson.gz) and get a spreadsheet with one row per document. No MongoDB server needed.",
       "options": [
         "bson_raw",
         "excel_format"
@@ -1539,7 +1558,7 @@
       "from": null,
       "to": null,
       "title": "Compress Image",
-      "description": "Compress an image to a target file size online. Shrink PNG, JPG or WebP photos to fit upload, email or form limits - the result keeps the original format.",
+      "description": "Compress a JPG, PNG or WebP image online to the file size you need: 100 KB, 500 KB, 1 MB or your own number. The format stays the same. Free, nothing to install.",
       "options": [
         "image_target_size"
       ],
@@ -1649,7 +1668,7 @@
       "from": "csv",
       "to": "excel",
       "title": "CSV to Excel",
-      "description": "Convert CSV to Excel online for free. Upload a CSV file or paste the text, pick the delimiter, and download an XLSX or XLS spreadsheet. No software to install.",
+      "description": "Convert CSV to Excel online for free. Upload a CSV or paste the text and get an XLSX or XLS file with leading zeros, long numbers and accents kept.",
       "options": [
         "delimiter",
         "excel_format",
@@ -2190,10 +2209,10 @@
       "from": "excel",
       "to": "csv",
       "title": "Excel to CSV",
-      "description": "Convert Excel to CSV online for free. Save XLSX, XLS and XLSB spreadsheets as CSV, one file per sheet, with the delimiter you choose.",
+      "description": "Convert Excel to CSV online for free. Turn XLSX, XLS or XLSB into CSV, one file per sheet, with the delimiter you need. No sign-up, no Excel needed.",
       "options": [
         "delimiter",
-        "quote",
+        "date_format",
         "utf8_bom"
       ],
       "ai": false,
@@ -2220,10 +2239,14 @@
           ]
         },
         {
-          "name": "quote",
-          "title": "Always quote all non-empty fields",
-          "type": "boolean",
-          "default": true
+          "name": "date_format",
+          "title": "Date format",
+          "type": "enum",
+          "values": [
+            "as_is",
+            "iso",
+            "iso8601"
+          ]
         },
         {
           "name": "utf8_bom",
@@ -2414,7 +2437,7 @@
       "from": "excel",
       "to": "ods",
       "title": "Excel to ODS",
-      "description": "Convert Excel to ODS online for free. Turn XLSX and XLS spreadsheets into OpenDocument files that open in LibreOffice and OpenOffice Calc. API available.",
+      "description": "Convert Excel to ODS online for free. Turn XLS or XLSX into a spreadsheet for OpenOffice or LibreOffice, with formulas, charts and formatting. No sign-up.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -2598,7 +2621,7 @@
       "from": "excel",
       "to": "xml",
       "title": "Excel to XML",
-      "description": "Excel to XML converter: turn XLSX or XLS spreadsheets into clean XML online. Column headers become element names, dates come out as ISO, and every sheet gets its own XML file. Large files, no install. API available.",
+      "description": "Excel to XML converter: turn XLSX or XLS spreadsheets into clean XML online. Column headers become element names, every sheet gets its own XML file, and you choose the date format and encoding. API available.",
       "options": [
         "header",
         "show_columns",
@@ -2712,7 +2735,8 @@
       "title": "Excel XML to XLSX",
       "description": "Convert Excel 2003 XML Spreadsheet (SpreadsheetML) files into the modern OOXML .xlsx format online. For legacy Excel XML exports up to 1 GB. Free converter, API available.",
       "options": [
-        "excel_format"
+        "excel_format",
+        "ignore_errors"
       ],
       "ai": false,
       "custom": false,
@@ -2735,6 +2759,12 @@
             "xlsx",
             "xls"
           ]
+        },
+        {
+          "name": "ignore_errors",
+          "title": "Ignore validation errors?",
+          "type": "boolean",
+          "default": false
         }
       ],
       "inputAliases": [
@@ -2917,7 +2947,7 @@
       "from": null,
       "to": null,
       "title": "JSON Formatter",
-      "description": "JSON Formatter Online for Free. Format JSON files. Batch processing and API are available.",
+      "description": "Format JSON online for free: paste it or upload a file and get clean, indented JSON. If it is broken, you see the line and the position of the mistake.",
       "options": [
         "space"
       ],
@@ -3185,7 +3215,7 @@
       "from": "heic",
       "to": "png",
       "title": "HEIC to PNG",
-      "description": "Convert HEIC to PNG online for free. Turn iPhone HEIC photos into PNG images that open on Windows, Android and any website, saved without further loss.",
+      "description": "Convert HEIC to PNG online for free. Every pixel stays the same, and so do the size in pixels, the date and transparency. Upload a ZIP for many photos.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -3366,7 +3396,7 @@
       "from": "html",
       "to": "jpg",
       "title": "HTML to JPG",
-      "description": "HTML to JPG Converter. Save Website to JPG Online. Create Website Thumbnail. API available.",
+      "description": "Convert HTML to JPG online for free. Paste a link or upload an HTML file and get the whole page as one JPG image, at the screen size you choose.",
       "options": [
         "emulate_device",
         "background",
@@ -3648,7 +3678,7 @@
       "from": "html",
       "to": "png",
       "title": "HTML to PNG",
-      "description": "HTML to PNG Converter. Save Website to PNG Online. Create Website Thumbnail. API available.",
+      "description": "Convert HTML to PNG online for free. Paste a link or upload an HTML file and get the whole page as one sharp PNG image, at the screen size you choose.",
       "options": [
         "emulate_device",
         "background",
@@ -3878,7 +3908,7 @@
       "from": "html",
       "to": "word",
       "title": "HTML to Word",
-      "description": "HTML to Word Converter. Convert HTML to DOCX or DOC Online. API Available.",
+      "description": "Convert HTML to Word online for free. Get an editable DOCX or DOC with real headings, lists, tables and links from your HTML file. No sign-up needed.",
       "options": [
         "word_format"
       ],
@@ -3944,7 +3974,7 @@
       "from": "jpg",
       "to": "heic",
       "title": "JPG to HEIC",
-      "description": "Free JPG to HEIC converter. Convert JPEG images to HEIC format for iPhone, iPad, and Mac. Reduce file size with better compression. Convert online instantly.",
+      "description": "Convert JPG to HEIC online for free. In our tests the HEIC looked the same and was 17 to 58% smaller. The date, camera and location of the photo are kept.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -4051,7 +4081,7 @@
       "from": "jpg",
       "to": "png",
       "title": "JPG to PNG",
-      "description": "Convert JPG to PNG online for free. Turn JPEG photos into PNG files that you can edit and save again and again without adding new compression loss.",
+      "description": "Convert JPG to PNG online for free. The PNG has exactly the same pixels as the JPG, so nothing is lost when you edit it and save it again. Takes .jpg, .jpeg and .jfif.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -4818,7 +4848,7 @@
       "from": "jxl",
       "to": "jpg",
       "title": "JXL to JPG",
-      "description": "Free JXL to JPG converter. Open and convert JPEG XL files to standard JPEG format. View JXL images on any device. Adjustable quality settings. Convert online free.",
+      "description": "Convert JXL (JPEG XL) to JPG online for free. Open a .jxl file as a standard JPG on any device, at the same width and height and at the quality you choose.",
       "options": [
         "alpha_background",
         "jpeg_quality"
@@ -5271,7 +5301,7 @@
       "from": "mp4",
       "to": "mp3",
       "title": "MP4 to MP3",
-      "description": "Convert MP4 to MP3 online for free. Extract the audio from an MP4 video and save it as an MP3 at the bitrate you choose. No software to install.",
+      "description": "Convert MP4 to MP3 online for free. Upload a video and download its sound as an MP3, from 96 to 320 kbps. Works on phone and computer, nothing to install.",
       "options": [
         "bitrate"
       ],
@@ -5367,7 +5397,7 @@
       "from": "jpg",
       "to": "text",
       "title": "OCR: JPG to Text",
-      "description": "Free JPG to text converter: get the text out of a photo, scan or screenshot. On our test page, 822 of 845 words came out right. Hindi and other languages too.",
+      "description": "Free JPG to text converter: get the text out of a photo, scan or screenshot. On our test page, 97% of the words came out right. Hindi and other languages too.",
       "options": [
         "language_ocr"
       ],
@@ -5492,7 +5522,7 @@
       "from": "png",
       "to": "text",
       "title": "OCR: PNG to Text",
-      "description": "Free PNG to text converter: extract the text from a PNG image or screenshot. On our test page, 368 of 371 words came out right in about 5 seconds.",
+      "description": "Free PNG to text converter: extract the text from a PNG image or screenshot. On our test page, 99% of the words came out right, in about 5 seconds.",
       "options": [
         "language_ocr"
       ],
@@ -5843,7 +5873,7 @@
       "from": "pdf",
       "to": "azw",
       "title": "PDF to AZW",
-      "description": "Convert PDF to AZW online for free. Turn a PDF into an AZW e-book for Kindle e-readers and reading apps, or upload a ZIP to convert many PDFs at once.",
+      "description": "Convert PDF to AZW online for free. You get an AZW3 e-book for Kindle: text that fits the screen, a chapter list and pictures. Upload a ZIP for many PDFs.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -6145,7 +6175,7 @@
       "from": "pdf",
       "to": "mobi",
       "title": "PDF to MOBI",
-      "description": "Convert PDF to MOBI online for free. Turn a PDF into a MOBI e-book for Kindle e-readers and reading apps, or upload a ZIP to convert many PDFs at once.",
+      "description": "Convert PDF to MOBI online for free. Get an e-book whose text fits the screen, with a chapter list and pictures, for old and new Kindles. ZIP for many PDFs.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -6485,7 +6515,7 @@
       "from": "png",
       "to": "jpg",
       "title": "PNG to JPG",
-      "description": "Convert PNG to JPG online for free. Choose the JPEG quality (80 by default) and the color that fills transparent areas: white, black or a custom color.",
+      "description": "Convert PNG to JPG online for free. In our tests the JPG was 30 to 87% smaller. Choose the JPEG quality and the color that fills transparent areas.",
       "options": [
         "alpha_background",
         "jpeg_quality"
@@ -6894,7 +6924,7 @@
       "from": "sitemap",
       "to": "csv",
       "title": "Sitemap to CSV",
-      "description": "Sitemap to CSV Converter. Export all URLs from a sitemap.xml file to CSV. Supports gzipped sitemaps and sitemap index files. API available.",
+      "description": "Turn a sitemap.xml into a CSV list of all pages, with the date of the last change. Paste the link or upload the file. Tested with 50,000 pages.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -6917,7 +6947,7 @@
       "from": "sitemap",
       "to": "excel",
       "title": "Sitemap to Excel",
-      "description": "Sitemap to Excel Converter. Export all URLs from a sitemap.xml file to a spreadsheet. Supports gzipped sitemaps and sitemap index files. API available.",
+      "description": "Turn a sitemap.xml into an Excel list of all pages, with the date of the last change. Paste the link or upload the file. Tested with 50,000 pages.",
       "options": [
         "excel_format"
       ],
@@ -7073,7 +7103,7 @@
       "from": "srt",
       "to": "text",
       "title": "SRT to Text",
-      "description": "Convert SRT to text online for free. Cue numbers and timecodes are removed from your SRT subtitles and only the dialogue is saved as a plain TXT file.",
+      "description": "Convert SRT to TXT online for free. Subtitle numbers, times and tags are removed, split lines are joined, and only the words are left as a clean text file.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -7097,7 +7127,7 @@
       "from": "srt",
       "to": "vtt",
       "title": "SRT to VTT",
-      "description": "Convert SRT to VTT online for free. Turn SRT subtitles into a WebVTT file for HTML5 video players, with an option to clear markup tags from the text.",
+      "description": "Convert SRT to VTT online for free and get a WebVTT file for HTML5 video. Times, line breaks and accented letters stay right. Upload a ZIP for many files.",
       "options": [
         "clear_markup"
       ],
@@ -7128,9 +7158,7 @@
       "to": "xls",
       "title": "SRT to XLS",
       "description": "Convert SRT subtitles to XLS online for free - the legacy Excel 97-2003 format. Each cue becomes a row with index, start, end and text columns.",
-      "options": [
-        "excel_format"
-      ],
+      "options": [],
       "ai": false,
       "custom": false,
       "batch": true,
@@ -7142,17 +7170,6 @@
         "office",
         "to-excel",
         "from-srt"
-      ],
-      "optionSpecs": [
-        {
-          "name": "excel_format",
-          "title": "Excel file format",
-          "type": "enum",
-          "values": [
-            "xlsx",
-            "xls"
-          ]
-        }
       ],
       "outputAliases": [
         "excel",
@@ -7404,7 +7421,7 @@
       "from": null,
       "to": null,
       "title": "XML/XSD Validator",
-      "description": "XML/XSD Validator Online for Free. Validate XML files. Batch processing. API available.",
+      "description": "Check an XML file for syntax errors or validate it against your XSD schema, online and free. Every error with its line number. Batch processing. API available.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -7422,7 +7439,8 @@
         },
         {
           "key": "file_id1",
-          "description": "XSD schema"
+          "description": "XSD schema",
+          "optional": true
         }
       ],
       "inputAliases": [
@@ -7478,7 +7496,7 @@
       "from": "vtt",
       "to": "text",
       "title": "VTT to Text",
-      "description": "Convert VTT to text online for free. Timecodes are removed from your WebVTT subtitles and only the dialogue is saved as a plain TXT file.",
+      "description": "Convert VTT to TXT online for free. Get a clean transcript from Teams, Zoom or YouTube captions: no times, no tags, no repeated lines, speaker names kept.",
       "options": [],
       "ai": false,
       "custom": false,
@@ -8676,14 +8694,14 @@
       "from": "word",
       "to": "text",
       "title": "Word to Text",
-      "description": "Convert Word to text online for free. Turn DOCX and DOC documents into plain TXT files that hold only the text, ready to paste anywhere. API available.",
+      "description": "Convert Word to text online for free. Turn a DOCX or DOC document into a plain TXT file for Notepad, lists and tables included. Reads scanned pages too.",
       "options": [
         "ocr_scanned_pages",
         "language_ocr"
       ],
       "ai": false,
       "custom": false,
-      "batch": false,
+      "batch": true,
       "comingSoon": false,
       "registrationRequired": false,
       "groups": [

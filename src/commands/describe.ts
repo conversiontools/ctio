@@ -70,10 +70,10 @@ function renderPretty(c: ConverterEntry): void {
 }
 
 function renderFileInputs(inputs: FileInputSpec[]): void {
-  process.stdout.write("Input files (all required):\n");
+  process.stdout.write("Input files:\n");
   inputs.forEach((input, index) => {
     const how = index === 0 ? "<input>" : "--file <path>";
-    process.stdout.write(`  ${how.padEnd(14)} ${input.description}\n`);
+    process.stdout.write(`  ${how.padEnd(14)} ${input.description}${input.optional ? " (optional)" : ""}\n`);
   });
   process.stdout.write("\n");
 }
@@ -97,7 +97,9 @@ function buildExample(c: ConverterEntry, specs: OptionSpec[]): string {
   const short = c.type.replace(/^convert\./, "");
   const [mainInput, ...extraInputs] = c.fileInputs ?? [];
   if (mainInput) {
-    const extras = extraInputs.map((input) => ` --file ${placeholder(input)}`).join("");
+    const extras = extraInputs
+      .map((input) => (input.optional ? ` [--file ${placeholder(input)}]` : ` --file ${placeholder(input)}`))
+      .join("");
     return `ctio convert -t ${short} ${placeholder(mainInput)} <output>${extras}`;
   }
   const inExt = c.from ?? "input";
